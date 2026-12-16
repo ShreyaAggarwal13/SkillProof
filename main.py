@@ -10,5 +10,9 @@ def extract_text(path):
 text = extract_text("EmaaResume.pdf")
 with pdfplumber.open("EmaaResume.pdf") as pdf:
     page = pdf.pages[0]
-    left = page((0,0 , page.width/2, page.height))
-    print(left.extract_text)
+    header = page.crop((0, 0, page.width, page.height*0.17))
+    left = page.crop((0, page.height*0.17, page.width*0.64, page.height))
+    right = page.crop((page.width*0.64, page.height*0.17, page.width, page.height))
+    print(header.extract_text())
+    print(left.extract_text())
+    print(right.extract_text())
